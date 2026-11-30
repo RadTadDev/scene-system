@@ -1,5 +1,6 @@
 using System;
 using System.Threading.Tasks;
+using RadTadDev.Logger;
 using UnityEngine.SceneManagement;
 
 namespace RadTadDev.SceneSystem
@@ -19,10 +20,15 @@ namespace RadTadDev.SceneSystem
         /// <inheritdoc />
         public Task UnloadAsync(SceneReference scene)
         {
-            var operation = SceneManager.UnloadSceneAsync(scene);
-            return operation == null
-                ? throw new InvalidOperationException($"Unity scene manager failed to unload scene {scene.Name}")
-                : operation.AsTaskAsync();
+			try
+			{
+				return SceneManager.UnloadSceneAsync(scene).AsTaskAsync();
+			}
+            catch
+			{
+				Log.Error($"Failed to unload scene {scene}");
+				throw;
+			}
         }
 
         /// <inheritdoc />

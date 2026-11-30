@@ -2,7 +2,7 @@ using System;
 using System.Linq;
 using System.Reflection;
 
-namespace RadTadDev.SceneSystem.Tests
+    namespace RadTadDev.SceneSystem.Tests
 {
     /// <summary>
     /// Builds scene references for tests. The constructor of <see cref="SceneReference" /> is private and only

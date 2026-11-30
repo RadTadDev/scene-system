@@ -1,5 +1,7 @@
 using System;
+using System.Text.RegularExpressions;
 using NUnit.Framework;
+using UnityEngine;
 using UnityEngine.TestTools;
 
 namespace RadTadDev.SceneSystem.Tests
@@ -40,7 +42,7 @@ namespace RadTadDev.SceneSystem.Tests
         public void UnloadThrowsForSceneThatIsNotLoaded()
         {
             var manager = new UnitySceneManager();
-
+            LogAssert.Expect(LogType.Error, new Regex("Failed to unload*"));
             Assert.Throws<InvalidOperationException>(() => manager.UnloadAsync(TestScenes.Ref("NotLoadedScene_Tests")));
         }
     }
