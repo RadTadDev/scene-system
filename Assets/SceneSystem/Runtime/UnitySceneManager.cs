@@ -26,7 +26,7 @@ namespace RadTadDev.SceneSystem
 
                 if (operation == null)
                 {
-                    throw new InvalidOperationException($"Failed to load scene {scene}. IsValid = {SceneManager.GetSceneByName(scene).IsValid()}");
+                    throw new InvalidOperationException($"Failed to unload scene {scene}. IsValid = {SceneManager.GetSceneByName(scene).IsValid()}");
                 }
 
                 return operation.AsTaskAsync();
