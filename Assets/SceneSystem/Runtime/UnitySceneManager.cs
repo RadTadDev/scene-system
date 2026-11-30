@@ -22,7 +22,14 @@ namespace RadTadDev.SceneSystem
         {
 			try
 			{
-				return SceneManager.UnloadSceneAsync(scene).AsTaskAsync();
+                var operation = SceneManager.UnloadSceneAsync(scene);
+
+                if (operation == null)
+                {
+                    throw new InvalidOperationException($"Failed to load scene {scene}. IsValid = {SceneManager.GetSceneByName(scene).IsValid()}");
+                }
+
+                return operation.AsTaskAsync();
 			}
             catch
 			{
